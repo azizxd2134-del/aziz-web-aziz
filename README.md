@@ -1,11 +1,34 @@
-<div align="center">
+# DEL HAFRİYAT — Kurumsal Web Sitesi ve Yönetici Paneli
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+DEL HAFRİYAT (`delharifyat.com`) için hazırlanmış kurumsal web sitesi ve güvenli `/admin` yönetici paneli.
 
-  <h1>Built with AI Studio</h2>
+## Yerel Geliştirme
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```bash
+npm install
+npm run dev
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+Ortam değişkenleri için `.env.example` dosyasını `.env` olarak kopyalayıp değerleri doldurun.
 
-</div>
+## Doğrulama ve Derleme
+
+```bash
+npm run lint
+npm run lint:rules
+npm run test
+npm run build
+```
+
+Üretim sunucusunu başlatmak için:
+
+```bash
+npm start
+```
+
+## GitHub'dan Yayınlama
+
+- **GitHub Actions CI**: `.github/workflows/ci.yml` her `push` ve `pull_request` işleminde istemci/sunucu tip kontrolü, Firestore güvenlik kuralları denetimi, birim testleri ve üretim derlemesini otomatik çalıştırır.
+- **Full-Stack Yayın (Cloud Run / Render / Railway / VPS)**: Depodaki `Dockerfile` veya doğrudan `npm install && npm run build` ardından `npm start` komutlarıyla yayınlanabilir. Sunucu `dist/` ve `dist-server/server.mjs` çıktılarıyla `devDependencies` olmadan çalışır.
+- **Ortam Değişkenleri**: Yayın platformunuzda `.env.example` dosyasındaki `ADMIN_EMAIL`, `APP_URL`, `PORT` ve isteğe bağlı `FIREBASE_PROJECT_ID` / `GEMINI_API_KEY` değerlerini tanımlayın.
+- **Firestore Kuralları**: `firebase.json` ve `.firebaserc` yapılandırması hazırdır; `firebase deploy --only firestore:rules` komutuyla kurallar güncellenebilir.

@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-navy: #1a2535;
+  --color-navy-2: #1e2d42;
+  --color-navy-3: #162030;
+  --color-navy-card: #1d2b3e;
+  --color-navy-border: #243247;
+  --color-ice: #eef2f7;
+  --color-amber-brand: #f59e0b;
+  --color-slate-muted: #7a94b0;
+}
+
+:root {
+  --del-bg-primary: #1a2535;
+  --del-bg-secondary: #1e2d42;
+  --del-bg-dark: #162030;
+  --del-accent: #f59e0b;
+  --del-accent-hover: #fbbf24;
+  --del-text: #eef2f7;
+  --del-border: #243247;
+  --del-call-bg: #f59e0b;
+  --del-wa-bg: #25d366;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background: var(--del-bg-primary);
+    color: var(--del-text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--del-accent) 32%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Original delharifyat.com reveal animation */
+.del-reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.del-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.del-reveal-d1 { transition-delay: 0.1s; }
+.del-reveal-d2 { transition-delay: 0.2s; }
+.del-reveal-d3 { transition-delay: 0.3s; }
+.del-reveal-d4 { transition-delay: 0.4s; }
+
+/* Original pulsing floating button animation */
+@keyframes wa-pulse {
+  0%, 100% {
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--del-wa-bg) 45%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 4px 32px color-mix(in srgb, var(--del-wa-bg) 80%, transparent),
+      0 0 0 8px color-mix(in srgb, var(--del-wa-bg) 15%, transparent);
+  }
+}
+
+@keyframes call-pulse {
+  0%, 100% {
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--del-call-bg) 35%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 4px 30px color-mix(in srgb, var(--del-call-bg) 70%, transparent),
+      0 0 0 8px color-mix(in srgb, var(--del-call-bg) 14%, transparent);
+  }
+}
+
+.del-wa-pulse {
+  animation: wa-pulse 2.5s ease-in-out infinite;
+}
+
+.del-call-pulse {
+  animation: call-pulse 2.5s ease-in-out infinite;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
